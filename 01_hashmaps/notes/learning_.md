@@ -199,6 +199,56 @@ console.log(result);
 // Output: [ '3', '3', '3', '9', '9', '9', '1', '4', '5', '7', '8' ]
 ```
 
+---
+
+## 🔁 Lessons from My Hash Map Solutions
+
+- **Variable declaration & scope**
+  - Always use `const` / `let` (avoid implicit globals like `val`, `target`, `sChar`, `tChar`).
+  - Prefer `const` by default and `let` only when you need reassignment.
+
+- **Input validation & edge cases**
+  - Be careful with checks like `!sum` / `!k`: they wrongly reject `0`. Use `k == null` or rely on problem guarantees.
+  - Don’t use `arr.length` before checking that `arr` exists; validate in a safe order.
+
+- **Hash map usage patterns**
+  - Use `map.has(key)` to check existence, not `!map.get(key)` (which breaks on falsy values).
+  - For complement patterns (like Two Sum), check the complement *before* inserting the current value to avoid matching an element with itself.
+  - For isomorphic/one-to-one mapping problems, remember you often need **two-way mapping** (`s → t` and `t → s`), not just one direction.
+
+- **Control flow and loop structure**
+  - Prefer early `return` on success/failure instead of carrying a `val` flag through the loop.
+  - Avoid unnecessary special cases like `if (i > 0)` when the same logic can run every iteration.
+
+- **Naming and clarity**
+  - Use names that match the problem (`nums`, `k`, `indexMap`, `canonicalMapping`) so the intent is obvious.
+  - Keep function names consistent and correctly spelled (`canonical` vs `cannonical`).
+
+---
+
+## 🧪 Fresh Practice Questions
+
+Use these to reinforce the patterns above. Try to solve each within the suggested time, then optionally refactor once you have a working solution.
+
+1. **First Unique Character in a String**  
+   - **Prompt:** Given a string `s`, return the index of the first non-repeating character, or `-1` if it doesn’t exist.  
+   - **Hint:** Use a frequency map, then a second pass.  
+   - **Example:** `s = "leetcode"` → output `0` (first unique is `'l'`); `s = "aabb"` → output `-1`.
+   - ⏱ **Suggested time:** 15–20 minutes.
+
+2. **Top K Frequent Elements**  
+   - **Prompt:** Given an integer array `nums` and an integer `k`, return the `k` most frequent elements (order doesn’t matter).  
+   - **Hint:** Frequency map + a way to sort or bucket by frequency.  
+   - **Example:** `nums = [1,1,1,2,2,3]`, `k = 2` → output `[1,2]`; `nums = [4,4,4,5,5,6]`, `k = 1` → output `[4]`.
+   - ⏱ **Suggested time:** 20–25 minutes.
+
+3. **Longest Substring Without Repeating Characters**  
+   - **Prompt:** Given a string `s`, return the length of the longest substring without repeating characters.  
+   - **Hint:** Sliding window + map (track last index of each character).  
+   - **Example:** `s = "abcabcbb"` → output `3` (substring `"abc"`); `s = "bbbbb"` → output `1` (substring `"b"`).  
+   - ⏱ **Suggested time:** 25–30 minutes.
+
+
 -----
 
 ## III. Key Takeaways
